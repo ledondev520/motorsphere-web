@@ -231,7 +231,7 @@ export default function Standings({ series }) {
       <AvisoCampeon clave={claveTitulo} datos={d} t={t} />
 
       {/* Banner próxima carrera */}
-      {nextRace && tab !== "simulator" && (
+      {nextRace && anio === TEMPORADA && tab !== "simulator" && (
         <div style={{ display:"flex", alignItems:"center", gap:12, padding:"9px 28px",
           borderBottom:"1px solid var(--c-line)", background:"rgba(242,202,80,.05)",
           borderLeft:"3px solid var(--c-gold)", flexShrink:0 }}>

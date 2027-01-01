@@ -18,6 +18,8 @@ import { STANDINGS_DATA } from "../../data/standings.js";
 import { SUB_STANDINGS_DATA } from "../../data/subChampionships.js";
 import { estadoTitulo } from "../../data/titulo.js";
 import { TEMPORADA_DATOS_MANUALES } from "../../data/temporadaDeDatos.js";
+import { TEMPORADA } from "../../config/temporada.js";
+import { UPCOMING_RACES, normRaceSeries } from "../../data/calendar.js";
 
 afterEach(cleanup);
 
@@ -59,6 +61,15 @@ describe("campeonato por coches", () => {
 });
 
 describe("temporada cerrada", () => {
+  it("oculta la próxima carrera al ver una temporada terminada", () => {
+    const next = UPCOMING_RACES
+      .filter((r) => normRaceSeries(r.series) === "WEC" && r.ts > Date.now() - 3600000)
+      .sort((a, b) => a.ts - b.ts)[0];
+    expect(next, "hace falta una carrera WEC futura para esta regresión").toBeTruthy();
+    pintar("WEC", TEMPORADA_DATOS_MANUALES);
+    expect(screen.queryByText(next.name)).toBeNull();
+  });
+
   it("no cuenta una ronda más allá de la última", () => {
     // La próxima carrera de Asian LMS ya es de la temporada siguiente.
     pintar("AsianLMS");
